@@ -1,7 +1,7 @@
 # test_hash_debug.py
 
-from my_hashtable import HashTable  # 假设你的 HashTable 在 my_hashtable.py 中
-# from tt import HashTable  # 假设你的 HashTable 在 my_hashtable.py 中
+from basic_alg.structs.my_hashtable import HashTable
+# from tt import HashTable
 
 
 def main():
@@ -53,8 +53,8 @@ def main():
     print(">>> 删除 'xxx'（不存在）:", ht.remove("xxx"))
 
     # 遍历所有键值对
-    print("\n>>> 遍历所有键值对:")
-    ht.for_each(lambda k, v: print(f"  {k} => {v}"))
+    # print("\n>>> 遍历所有键值对:")
+    # ht.for_each(lambda k, v: print(f"  {k} => {v}"))
 
 
 if __name__ == '__main__':

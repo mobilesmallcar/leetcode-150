@@ -1,6 +1,6 @@
 # test_stack.py
 import unittest
-from my_stack import Stack  # 假设你的 Stack 在 my_stack.py 中
+from basic_alg.structs.my_stack import Stack  # 假设你的 Stack 在 my_stack.py 中
 
 
 class TestStack(unittest.TestCase):

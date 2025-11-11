@@ -1,4 +1,4 @@
-from basic_alg.binary_search.solution import binary_search
+from basic_alg.searching.solution import binary_search
 
 
 def test_binary_search():

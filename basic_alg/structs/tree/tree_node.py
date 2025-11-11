@@ -1,12 +1,14 @@
-class TreeNode:
-    __slots__ = ('val', 'left', 'right')
+from collections import deque
 
-    def __init__(self, val, left=None, right=None):
+
+class TreeNode:
+
+    __slots__ = ('val','left','right')
+    def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
 
-    #转化成树状结构从列表
     @classmethod
     def from_list(cls, arr):
         if not arr or arr[0] is None:
@@ -16,7 +18,7 @@ class TreeNode:
         i = 1
         while queue:
             node = queue.pop(0)
-            if i<len(arr) and arr[i] is not None:
+            if i < len(arr) and arr[i] is not None:
                 node.left = cls(arr[i])
                 queue.append(node.left)
             i += 1
@@ -26,15 +28,14 @@ class TreeNode:
             i += 1
         return root
 
-
-    #从树状结构扁平化成列表
     def to_list(self):
         if not self:
             return []
-        queue = [self]
+
+        queue = deque([self])
         result = []
         while queue:
-            node = queue.pop(0)
+            node = queue.popleft()
             if node:
                 result.append(node.val)
                 queue.append(node.left)

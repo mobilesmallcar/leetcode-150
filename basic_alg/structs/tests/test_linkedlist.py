@@ -1,5 +1,5 @@
 import unittest
-from my_Linkedlist import LinkedList  # 假设你的 LinkedList 在 my_Linkedlist.py 中
+from basic_alg.structs.my_Linkedlist import LinkedList  # 假设你的 LinkedList 在 my_Linkedlist.py 中
 
 
 class TestLinkedList(unittest.TestCase):
