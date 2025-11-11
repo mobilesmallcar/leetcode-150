@@ -20,19 +20,16 @@ class Node:
 
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
-        if not head:
-            return None
-        old_to_new = {}
+        old_to_new = {None:None}
         curr = head
         while curr:
             old_to_new[curr] = Node(curr.val)
             curr = curr.next
-
         curr = head
         while curr:
-            new_node = old_to_new[curr]
-            new_node.next = old_to_new[curr.next]
-            new_node.random = old_to_new[curr.random]
+            node = old_to_new[curr]
+            node.random = old_to_new[curr.random]
+            node.next = old_to_new[curr.next]
             curr = curr.next
-
         return old_to_new[head]
+

@@ -17,8 +17,7 @@ class ListNode:
 
 class Solution:
     def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        dummy = ListNode(0)
-        dummy.next = head
+        dummy = ListNode(0,head)
         prev = dummy
 
         while prev.next:
@@ -28,6 +27,5 @@ class Solution:
                     curr = curr.next
                 prev.next = curr.next
             else:
-                prev = prev.next
-
+                prev = curr
         return dummy.next

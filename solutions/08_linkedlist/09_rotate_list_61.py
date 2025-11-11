@@ -20,18 +20,21 @@ class Solution:
     def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
         if not head or not head.next:
             return head
-        tail = head
-        size = 1
-        while tail.next:
-            tail = tail.next
-            size += 1
-        tail.next = head
-
-        k %= size
         curr = head
-        for i in range(size - k - 1):
+        size = 1
+        while curr.next:
+            curr = curr.next
+            size += 1
+        curr.next = head
+
+        #处理到尾巴节点
+        k = k % size
+        curr = head
+        for _ in range(size-k-1):
             curr = curr.next
 
+        #设置新头和断尾
         new_head = curr.next
         curr.next = None
+
         return new_head

@@ -18,7 +18,7 @@ class ListNode:
 
 class Solution:
     def reverseBetween(self, head: ListNode, left: int, right: int) -> ListNode:
-        if not head or right == left:
+        if not head or right == left:# or right == left非必须
             return head
 
         dummy = ListNode(0)
